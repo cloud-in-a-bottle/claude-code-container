@@ -52,3 +52,12 @@ version = ">=0.1.0"
 grants = [
     {provider = "github", scopes = ["repo"]},
 ]
+
+# Let agents in the terminal work on the owner's spreadsheets with the bsheets CLI
+# (github.com/cloud-in-a-bottle/bsheets). Nothing is granted up front: bsheets asks the owner
+# to approve each spreadsheet the first time (its own consent page), and calls fail cleanly if
+# bsheets isn't installed.
+[[services.v2.consumes]]
+service = "github.com/cloud-in-a-bottle/bsheets/services/bsheets"
+shortname = "bsheets"
+version = ">=0.1.0"
